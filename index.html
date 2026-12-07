@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>सारंग आणि अपूर्वा | #SarVaMangalyaMangle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ruby: #c94462;
+      --ruby-deep: #a63653;
+      --crimson-glow: #d9547a;
+      --pearl-bg: #fff9f0;
+      --silk-warm: #fdf1e0;
+      --card-white: #ffffff;
+      --gold: #d49b27;
+      --gold-bright: #f5cf6b;
+      --gold-border: rgba(212, 155, 39, 0.45);
+      --text-dark: #2c0910;
+      --text-muted: #693842;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #fefdf8;
+      color: var(--text-dark);
+      font-family: 'Noto Serif Devanagari', serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Main Mobile-First Vibrant Royal Container */
+    .invite-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(245, 207, 107, 0.25) 0%, transparent 42%),
+        radial-gradient(circle at 85% 35%, rgba(179, 29, 56, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, #fffaf2 0%, #fcedd9 50%, #fff8ee 100%);
+      position: relative;
+      box-shadow: 0 0 65px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+    }
+
+    /* Floating Gold & Ruby Petals Canvas */
+    #petals-canvas {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 540px;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 45;
+    }
+
+    /* =========================================
+       1ST PAGE: SEAMLESS ROYAL CURTAIN + SA LOGO SPACE
+       ========================================= */
+    #curtain-wrapper {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+    }
+    #curtain-wrapper.opened { pointer-events: none; }
+
+    .curtain-panel {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background: #fefdf8;
+      transition: transform 1.15s cubic-bezier(0.77, 0, 0.175, 1);
+      z-index: 1;
+    }
+    .curtain-left { left: 0; }
+    .curtain-right { right: 0; }
+    #curtain-wrapper.opened .curtain-left { transform: translateX(-102%); }
+    #curtain-wrapper.opened .curtain-right { transform: translateX(102%); }
+
+    .curtain-center {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 1.5rem;
+      transition: opacity 0.55s ease, transform 0.65s ease;
+    }
+    #curtain-wrapper.opened .curtain-center {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+
+    /* Dedicated Space for SA Logo on 1st Screen */
+    .sa-logo-slot-cover {
+      width: 230px;
+      height: 230px;
+      margin: 0 auto 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      background: transparent;
+      border-radius: 50%;
+      padding: 0;
+      box-shadow: none;
+    }
+    .sa-logo-slot-cover:hover { transform: scale(1.08); }
+    .sa-logo-slot-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.45));
+    }
+    .sa-placeholder-box {
+      width: 195px;
+      height: 195px;
+      border-radius: 50%;
+      border: 2px dashed var(--gold-bright);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 0 0 8px rgba(245, 207, 107, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-bright);
+      padding: 1rem;
+    }
+    .sa-placeholder-box .mono-letters {
+      font-family: 'Alex Brush', cursive;
+      font-size: 3.4rem;
+      line-height: 1;
+    }
+    .sa-placeholder-box .mono-hint {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      margin-top: 0.35rem;
+      opacity: 0.9;
+    }
+
+    .hashtag-script {
+      font-family: 'Alex Brush', cursive;
+      font-size: 2.25rem;
+      color: var(--ruby);
+      margin: 0.2rem 0 0.65rem;
+    }
+
+    .open-pill-btn {
+      margin-top: 1.25rem;
+      padding: 0.9rem 2.45rem;
+      background: linear-gradient(135deg, #f5cf6b 0%, #d49b27 100%);
+      border: none;
+      color: var(--ruby-deep);
+      font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.8px;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease;
+    }
+    .open-pill-btn:hover { transform: scale(1.05); }
+
+    /* Floating Mute/Audio Button */
+    .music-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--ruby) 0%, var(--ruby-deep) 100%);
+      border: 1.5px solid var(--gold-bright);
+      color: var(--gold-bright);
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    /* =========================================
+       VIBRANT HERO CARD (ROYAL RUBY + PEARL)
+       ========================================= */
+    .hero-wrapper {
+      padding: 14px 14px 0;
+    }
+    .hero-card {
+      background:
+        radial-gradient(circle at top center, rgba(245, 207, 107, 0.22) 0%, transparent 55%),
+        linear-gradient(180deg, #ffffff 0%, #fff6e8 100%);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 28px;
+      padding: 2.4rem 1.35rem 2rem;
+      text-align: center;
+      box-shadow: 0 14px 38px rgba(138, 21, 43, 0.12);
+      position: relative;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(212, 155, 39, 0.35);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .ganesha-slot {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #c94462 0%, #a63653 100%);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .ganesha-slot img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .shloka-text {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.75;
+      color: var(--ruby);
+      margin-bottom: 1.35rem;
+    }
+
+    .blessings-intro {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+    }
+
+    .honorific-prefix {
+      display: block;
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ruby);
+      margin-bottom: 0.1rem;
+    }
+
+    .script-name {
+      font-family: 'Rozha One', 'Noto Serif Devanagari', serif;
+      font-size: 3.15rem;
+      line-height: 1.15;
+      color: #d49b27;
+      font-weight: 400;
+      margin: 0.1rem 0 0.35rem;
+    }
+
+    .parent-line {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.55;
+    }
+    .grandparent-line {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+      line-height: 1.5;
+    }
+
+    .script-amp {
+      font-family: 'Rozha One', 'Noto Serif Devanagari', serif;
+      font-size: 1.65rem;
+      color: var(--gold);
+      margin: 0.95rem 0 0.65rem;
+      display: block;
+    }
+
+    .scroll-cue {
+      margin-top: 1.7rem;
+      font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: var(--ruby);
+    }
+    .scroll-cue span {
+      display: block;
+      font-size: 1rem;
+      margin-top: 2px;
+      animation: bounceDown 1.8s infinite;
+    }
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* =========================================
+       MODERN CIRCULAR SCRATCH MEDALLION + COUNTDOWN
+       ========================================= */
+    .section-block {
+      margin-top: 2.2rem;
+      text-align: center;
+      padding: 1.6rem 1rem;
+    }
+    .eyebrow {
+      font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 1.2px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .section-title {
+      font-family: 'Rozha One', 'Noto Serif Devanagari', serif;
+      font-size: 2.35rem;
+      color: var(--ruby);
+      font-weight: 400;
+      line-height: 1.25;
+    }
+
+    .medallion-outer {
+      position: relative;
+      width: 224px;
+      height: 224px;
+      margin: 1.3rem auto 0;
+      border-radius: 50%;
+      padding: 8px;
+      background: conic-gradient(from 0deg, #d49b27, #fce194, #b57b14, #f5cf6b, #d49b27);
+      box-shadow:
+        0 14px 34px rgba(138, 21, 43, 0.22),
+        0 0 0 6px rgba(212, 155, 39, 0.16);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .medallion-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, #ffffff 0%, #fff4e0 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .scratch-secret {
+      text-align: center;
+      padding: 1rem;
+    }
+    .scratch-secret .date-day {
+      font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .scratch-secret .date-num {
+      font-family: 'Rozha One', 'Noto Serif Devanagari', serif;
+      font-size: 1.65rem;
+      font-weight: 400;
+      color: var(--ruby);
+      line-height: 1.2;
+      margin: 0.15rem 0;
+    }
+    .scratch-secret .date-year {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .scratch-secret .date-sub {
+      font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ruby);
+      margin-top: 0.35rem;
+      padding: 0.22rem 0.7rem;
+      border-radius: 20px;
+      background: rgba(138, 21, 43, 0.08);
+      display: inline-block;
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      cursor: grab;
+      touch-action: none;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    #scratch-canvas.cleared {
+      opacity: 0;
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+
+    .medallion-shimmer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+      background-size: 200% 200%;
+      animation: foilShimmer 2.8s infinite linear;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .medallion-shimmer.hidden { opacity: 0; }
+    @keyframes foilShimmer {
+      0% { background-position: 150% 0%; }
+      100% { background-position: -50% 100%; }
+    }
+
+    /* Countdown */
+    .countdown-reveal-box {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(14px);
+      transition: max-height 0.85s ease, opacity 0.85s ease, transform 0.85s ease, margin-top 0.85s ease;
+    }
+    .countdown-reveal-box.unlocked {
+      max-height: 260px;
+      opacity: 1;
+      transform: translateY(0);
+      margin-top: 1.5rem;
+    }
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+      max-width: 390px;
+      margin: 0.6rem auto 0;
+    }
+    .count-card {
+      background: linear-gradient(180deg, var(--ruby) 0%, var(--ruby-deep) 100%);
+      border: 1.5px solid var(--gold-bright);
+      border-radius: 16px;
+      padding: 0.8rem 0.2rem;
+      box-shadow: 0 8px 20px rgba(138, 21, 43, 0.18);
+    }
+    .count-num {
+      font-family: 'Cinzel', 'Noto Serif Devanagari', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      display: block;
+    }
+    .count-lbl {
+      font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #fff4df;
+    }
+
+    /* =========================================
+       STAGGERED EVENT TIMELINE WITH EVENT LOGOS
+       ========================================= */
+    .timeline-wrap {
+      position: relative;
+      margin-top: 1.4rem;
+      padding: 0.5rem 0;
+    }
+    .timeline-wrap::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1.5px;
+      background: linear-gradient(180deg, transparent, rgba(212, 155, 39, 0.65), transparent);
+      transform: translateX(-50%);
+    }
+
+    .timeline-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.65rem;
+      position: relative;
+      z-index: 2;
+      gap: 0.75rem;
+    }
+    .timeline-row.reverse {
+      flex-direction: row-reverse;
+    }
+
+    .event-box {
+      width: 72%;
+      background: var(--card-white);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 22px;
+      padding: 1.35rem 1rem;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(138, 21, 43, 0.08);
+    }
+    .event-box.grand {
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, #ffffff 0%, #fff3dc 100%);
+      box-shadow: 0 12px 30px rgba(212, 155, 39, 0.22);
+    }
+    .ev-date {
+      font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .ev-time {
+      font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+    .ev-title {
+      font-family: 'Rozha One', 'Noto Serif Devanagari', serif;
+      font-size: 1.85rem;
+      font-weight: 400;
+      color: var(--ruby);
+      line-height: 1.25;
+      margin: 0.35rem 0 0.25rem;
+    }
+    .ev-venue {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 0.75rem;
+      line-height: 1.5;
+    }
+    .map-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ruby);
+      text-decoration: none;
+      padding: 0.4rem 0.95rem;
+      border-radius: 20px;
+      border: 1px solid var(--gold);
+      background: #fff9ef;
+      transition: 0.25s;
+    }
+    .map-pill:hover {
+      background: var(--ruby);
+      color: #ffffff;
+      border-color: var(--ruby);
+    }
+
+    .event-logo-slot {
+      width: 84px;
+      height: 84px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 2.5px solid var(--gold);
+      padding: 4px;
+      background: #ffffff;
+      box-shadow: 0 8px 20px rgba(138, 21, 43, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .event-logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 1px dashed var(--gold);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #fff6e6;
+    }
+    .event-logo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .logo-placeholder-text {
+      font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--ruby);
+      text-align: center;
+      line-height: 1.25;
+      padding: 4px;
+    }
+
+    /* =========================================
+       COUPLE PHOTO GALLERY (5 PHOTOS)
+       ========================================= */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-top: 1.1rem;
+    }
+    .g-item {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid var(--gold-border);
+      aspect-ratio: 4 / 5;
+      cursor: pointer;
+      background: #ffffff;
+      box-shadow: 0 8px 20px rgba(138, 21, 43, 0.1);
+    }
+    .g-item.wide {
+      grid-column: span 2;
+      aspect-ratio: 16 / 10;
+    }
+    .g-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+      display: block;
+    }
+    .g-item:hover img { transform: scale(1.04); }
+
+    /* =========================================
+       CELEBRATE WITH US / SEND LOVE CARD
+       ========================================= */
+    .celebrate-header {
+      text-align: center;
+      margin-bottom: 1.2rem;
+    }
+    .celebrate-title {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.25;
+    }
+    .celebrate-title span {
+      font-family: 'Rozha One', 'Noto Serif Devanagari', serif;
+      font-size: 2.25rem;
+      color: var(--ruby);
+      font-weight: 400;
+    }
+    .celebrate-sub {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .love-card {
+      background: var(--card-white);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 24px;
+      padding: 1.75rem 1.35rem;
+      box-shadow: 0 12px 32px rgba(138, 21, 43, 0.1);
+      text-align: left;
+    }
+
+    .form-section {
+      margin-bottom: 1.45rem;
+    }
+    .form-sec-title {
+      font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--ruby);
+      margin-bottom: 0.2rem;
+    }
+    .form-sec-hint {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+    }
+    .field-label {
+      display: block;
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin: 0.55rem 0 0.25rem;
+    }
+
+    .love-input, .love-textarea {
+      width: 100%;
+      padding: 0.72rem 0.95rem;
+      border: 1px solid rgba(212, 155, 39, 0.4);
+      border-radius: 12px;
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 0.98rem;
+      color: var(--text-dark);
+      background: #fffcf7;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+    .love-input::placeholder, .love-textarea::placeholder {
+      color: #a68289;
+    }
+    .love-input:focus, .love-textarea:focus {
+      border-color: var(--ruby);
+      background: #ffffff;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+    }
+    .choice-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 0.95rem;
+      border-radius: 50px;
+      border: 1px solid rgba(212, 155, 39, 0.45);
+      background: #fffaf0;
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .choice-pill .badge-letter {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #f7e4c6;
+      color: var(--ruby);
+      font-family: 'Noto Serif Devanagari', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .choice-pill.selected {
+      background: linear-gradient(135deg, var(--ruby) 0%, var(--ruby-deep) 100%);
+      color: #ffffff;
+      border-color: var(--ruby);
+      box-shadow: 0 4px 12px rgba(138, 21, 43, 0.25);
+    }
+    .choice-pill.selected .badge-letter {
+      background: var(--gold-bright);
+      color: var(--ruby-deep);
+    }
+
+    .micro-caption {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.45rem;
+    }
+
+    .send-love-btn {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.92rem 1.3rem;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--ruby) 0%, var(--crimson-glow) 100%);
+      color: var(--gold-bright);
+      font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 10px 24px rgba(138, 21, 43, 0.28);
+      transition: transform 0.2s ease;
+    }
+    .send-love-btn:hover { transform: translateY(-1px); }
+
+    .love-sent-banner {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.95rem 1rem;
+      border-radius: 14px;
+      background: #fff5e4;
+      border: 1px solid var(--gold);
+      color: var(--ruby);
+      text-align: center;
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    /* =========================================
+       GRAND ROYAL ENDING FOOTER + SA LOGO SPACE
+       ========================================= */
+    .grand-footer {
+      width: 100%;
+      margin-top: 2rem;
+      background: #fefdf8;
+      padding: 3.4rem 1.5rem 2.6rem;
+      text-align: center;
+      position: relative;
+      color: #2c0910;
+      border-top: 2.5px solid var(--gold);
+    }
+
+    .footer-sa-logo-slot {
+      width: 230px;
+      height: 230px;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border-radius: 50%;
+      padding: 0;
+      box-shadow: none;
+    }
+    .footer-sa-logo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
+    }
+
+    .footer-couple-script {
+      font-family: 'Rozha One', 'Noto Serif Devanagari', serif;
+      font-weight: 400;
+      color: #d49b27;
+      line-height: 1.15;
+    }
+    .footer-couple-script .name-line {
+      display: block;
+      font-size: 3.4rem;
+    }
+    .footer-couple-script .amp-line {
+      display: block;
+      font-size: 1.65rem;
+      margin: 0.25rem 0;
+    }
+
+    .footer-divider {
+      width: 68%;
+      max-width: 280px;
+      height: 1px;
+      background: rgba(212, 155, 39, 0.45);
+      margin: 2rem auto 1.2rem;
+    }
+
+    .footer-credit {
+      font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.8px;
+      color: #2c0910;
+    }
+    .footer-credit .heart {
+      color: #ff6b81;
+      font-size: 0.92rem;
+      margin: 0 2px;
+    }
+    .footer-credit .author-name {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 0.98rem;
+      color: #d49b27;
+      font-weight: 700;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 3, 8, 0.94);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    #lightbox img {
+      max-width: 95%;
+      max-height: 88vh;
+      border: 2px solid var(--gold-bright);
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Gold & Ruby Petals -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- Background Audio -->
+  <audio id="bg-music" loop>
+    <source src="wedding-theme.mp3" type="audio/mpeg" />
+  </audio>
+  <button class="music-toggle" id="music-btn" title="संगीत सुरू / बंद करा">♪</button>
+
+  <!-- =================================================
+       1ST PAGE: SEAMLESS ROYAL CURTAIN + DEDICATED SA LOGO SPACE
+       ================================================= -->
+  <div id="curtain-wrapper">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+
+    <div class="curtain-center">
+      <!-- Dedicated Space for your SA Logo ('sa-logo.png') -->
+      <div class="sa-logo-slot-cover" onclick="openInvite()" title="निमंत्रण उघडण्यासाठी क्लिक करा">
+        <img src="sa-logo.png" alt="सारंग आणि अपूर्वा विवाह चिन्ह" style="display: flex;"
+             onerror="this.style.display='none'; document.getElementById('cover-sa-placeholder').style.display='flex';" />
+        <div id="cover-sa-placeholder" class="sa-placeholder-box" style="display: none;">
+          <span class="mono-letters">SA</span>
+          <span class="mono-hint">आपला SA लोगो</span>
+        </div>
+      </div>
+
+      <div class="hashtag-script">#SarVaMangalyaMangle</div>
+
+      <p class="eyebrow" style="color: #c94462; font-size: 0.92rem;">शुभविवाह निमंत्रण</p>
+      <h1 style="font-family: 'Rozha One', 'Noto Serif Devanagari', serif; font-size: 2.55rem; font-weight: 400; color: #2c0910; margin-top: 0.2rem;">
+        सारंग आणि अपूर्वा
+      </h1>
+
+      <button class="open-pill-btn" onclick="openInvite()">निमंत्रण उघडा</button>
+    </div>
+  </div>
+
+  <div class="invite-shell">
+    <!-- =================================================
+         HERO CARD
+         ================================================= -->
+    <div class="hero-wrapper">
+      <div class="hero-card">
+        <div class="ganesha-slot">
+          <img src="ganesha-logo.png" alt="श्री गणेश" style="display: flex;"
+               onerror="this.style.display='none'; document.getElementById('ganesha-fallback').style.display='flex';" />
+          <div id="ganesha-fallback" style="display: none; width: 70px; height: 70px; border-radius: 50%; border: 1.5px dashed var(--gold); align-items: center; justify-content: center; flex-direction: column; color: #fff4df;">
+            <span style="font-size: 1.6rem; line-height: 1;">ॐ</span>
+            <span style="font-family: 'Noto Serif Devanagari', sans-serif; font-size: 0.55rem; font-weight: 700; margin-top: 2px;">श्री गणेश</span>
+          </div>
+        </div>
+
+        <div class="shloka-text">
+          ॥ श्री गणेशाय नमः ॥<br>
+          वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>
+          निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
+        </div>
+
+        <p class="blessings-intro">
+          वडीलधाऱ्यांच्या शुभाशीर्वादाने,<br>
+          आमच्या शुभविवाह सोहळ्याचे आपणास सस्नेह निमंत्रण
+        </p>
+
+        <span class="honorific-prefix">चि.</span>
+        <h1 class="script-name">सारंग</h1>
+        <p class="parent-line">श्री. अतुल टोपले व सौ. निलिमा टोपले यांचे सुपुत्र</p>
+        <p class="grandparent-line">(कै. भाऊरावजी टोपले व कै. लीलाबाई टोपले यांचे नातू)</p>
+
+        <span class="script-amp">आणि</span>
+
+        <span class="honorific-prefix">चि. सौ. कां.</span>
+        <h2 class="script-name">अपूर्वा</h2>
+        <p class="parent-line">श्री. अनिल पहाडे व सौ. नलिनी पहाडे यांची सुकन्या</p>
+        <p class="grandparent-line">(कै. बाबाराव पहाडे व कै. मनोरमाबाई पहाडे यांची नात)</p>
+
+        <div class="scroll-cue">
+          खाली स्क्रोल करा
+          <span>↓</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================
+         MODERN CIRCULAR SCRATCH MEDALLION + COUNTDOWN
+         ================================================= -->
+    <div class="section-block reveal" id="save-date">
+      <p class="eyebrow">शुभ मुहूर्त</p>
+      <h2 class="section-title">तारीख राखून ठेवा</h2>
+      <p style="font-size: 0.96rem; color: var(--text-muted);">
+        विवाहाची तारीख पाहण्यासाठी शाही सुवर्ण मोहोर हळुवारपणे घासा
+      </p>
+
+      <div class="medallion-outer" id="scratch-box">
+        <div class="medallion-inner">
+          <div class="scratch-secret">
+            <div class="date-day">शनिवार</div>
+            <div class="date-num">२ जानेवारी</div>
+            <div class="date-year">२०२७</div>
+            <div class="date-sub">सायं. ६:०० वा. &bull; वर्धा</div>
+          </div>
+          <canvas id="scratch-canvas"></canvas>
+          <div class="medallion-shimmer" id="medallion-shimmer"></div>
+        </div>
+      </div>
+
+      <div class="countdown-reveal-box" id="countdown-box">
+        <p class="eyebrow" style="margin-bottom: 0.2rem;">शुभक्षणाची उलटगणती सुरू</p>
+        <div class="countdown-grid">
+          <div class="count-card"><span class="count-num" id="days">00</span><span class="count-lbl">दिवस</span></div>
+          <div class="count-card"><span class="count-num" id="hours">00</span><span class="count-lbl">तास</span></div>
+          <div class="count-card"><span class="count-num" id="minutes">00</span><span class="count-lbl">मिनिटे</span></div>
+          <div class="count-card"><span class="count-num" id="seconds">00</span><span class="count-lbl">सेकंद</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================
+         STAGGERED EVENT TIMELINE WITH EVENT LOGO SLOTS
+         ================================================= -->
+    <div class="section-block reveal" id="events">
+      <p class="eyebrow">विवाह सोहळा</p>
+      <h2 class="section-title">मंगल कार्यक्रमांची रूपरेषा</h2>
+
+      <div class="timeline-wrap">
+        <!-- EVENT 1: MEHENDI -->
+        <div class="timeline-row">
+          <div class="event-box">
+            <div class="ev-date">३१ डिसेंबर २०२६</div>
+            <div class="ev-time">🕒 सायंकाळी ७:०० वाजता</div>
+            <h3 class="ev-title">मेहंदी समारंभ</h3>
+            <p class="ev-venue">स्थळ: आमचे निवासस्थान, वर्धा</p>
+            <a class="map-pill" href="https://maps.app.goo.gl/kxPeK3fp2koHJFQG7" target="_blank" rel="noopener">📍 नकाशावर पहा</a>
+          </div>
+          <div class="event-logo-slot">
+            <div class="event-logo-inner">
+              <img src="mehendi-logo.png" alt="मेहंदी लोगो"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <span class="logo-placeholder-text" style="display: none;">मेहंदी<br>लोगो</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- EVENT 2: HALDI -->
+        <div class="timeline-row reverse">
+          <div class="event-box">
+            <div class="ev-date">१ जानेवारी २०२७</div>
+            <div class="ev-time">🕒 सकाळी ११:०० वाजता</div>
+            <h3 class="ev-title">हळदी समारंभ</h3>
+            <p class="ev-venue">स्थळ: पहाडे सेलिब्रेशन, वर्धा</p>
+            <a class="map-pill" href="https://www.google.com/maps/search/?api=1&query=Pahade+Celebration+Juna+Pani+Chowk+Pipri+Wardha" target="_blank" rel="noopener">📍 नकाशावर पहा</a>
+          </div>
+          <div class="event-logo-slot">
+            <div class="event-logo-inner">
+              <img src="haldi-logo.png" alt="हळद लोगो"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <span class="logo-placeholder-text" style="display: none;">हळद<br>लोगो</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- EVENT 3: SANGEET -->
+        <div class="timeline-row">
+          <div class="event-box">
+            <div class="ev-date">१ जानेवारी २०२७</div>
+            <div class="ev-time">🕒 सायंकाळी ७:०० वाजता</div>
+            <h3 class="ev-title">संगीत संध्या</h3>
+            <p class="ev-venue">स्थळ: पहाडे सेलिब्रेशन, वर्धा</p>
+            <a class="map-pill" href="https://www.google.com/maps/search/?api=1&query=Pahade+Celebration+Juna+Pani+Chowk+Pipri+Wardha" target="_blank" rel="noopener">📍 नकाशावर पहा</a>
+          </div>
+          <div class="event-logo-slot">
+            <div class="event-logo-inner">
+              <img src="sangeet-logo.png" alt="संगीत लोगो"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <span class="logo-placeholder-text" style="display: none;">संगीत<br>लोगो</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- EVENT 4: BAARAT -->
+        <div class="timeline-row reverse">
+          <div class="event-box">
+            <div class="ev-date">२ जानेवारी २०२७</div>
+            <div class="ev-time">🕒 दुपारी ३:०० वाजता</div>
+            <h3 class="ev-title">शाही वरात</h3>
+            <p class="ev-venue">प्रस्थान: आमचे निवासस्थान, वर्धा येथून</p>
+            <a class="map-pill" href="https://maps.app.goo.gl/kxPeK3fp2koHJFQG7" target="_blank" rel="noopener">📍 नकाशावर पहा</a>
+          </div>
+          <div class="event-logo-slot">
+            <div class="event-logo-inner">
+              <img src="baarat-logo.png" alt="वरात लोगो"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <span class="logo-placeholder-text" style="display: none;">वरात<br>लोगो</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- EVENT 5: MARRIAGE -->
+        <div class="timeline-row">
+          <div class="event-box grand">
+            <div class="ev-date">२ जानेवारी २०२७</div>
+            <div class="ev-time">🕒 सायंकाळी ६:०० वाजता</div>
+            <h3 class="ev-title">शुभविवाह सोहळा</h3>
+            <p class="ev-venue">
+              स्थळ: पहाडे सेलिब्रेशन, जुना पाणी चौक,<br>
+              जोशी लेआउट, बायपास, पिपरी, वर्धा – ४४२००१
+            </p>
+            <a class="map-pill" href="https://www.google.com/maps/search/?api=1&query=Pahade+Celebration+Juna+Pani+Chowk+Pipri+Wardha" target="_blank" rel="noopener">📍 नकाशावर पहा</a>
+          </div>
+          <div class="event-logo-slot">
+            <div class="event-logo-inner">
+              <img src="marriage-logo.png" alt="विवाह लोगो"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <span class="logo-placeholder-text" style="display: none;">विवाह<br>लोगो</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================
+         COUPLE PHOTO GALLERY (5 PHOTOS)
+         ================================================= -->
+    <div class="section-block reveal" id="gallery">
+      <p class="eyebrow">सुंदर आठवणी</p>
+      <h2 class="section-title">आमचे खास क्षण</h2>
+      <div class="gallery-grid">
+        <div class="g-item wide" onclick="openLightbox('photo1.jpg')">
+          <img src="photo1.jpg" alt="सारंग आणि अपूर्वा १" />
+        </div>
+        <div class="g-item" onclick="openLightbox('photo2.jpg')">
+          <img src="photo2.jpg" alt="सारंग आणि अपूर्वा २" />
+        </div>
+        <div class="g-item" onclick="openLightbox('photo3.jpg')">
+          <img src="photo3.jpg" alt="सारंग आणि अपूर्वा ३" />
+        </div>
+        <div class="g-item" onclick="openLightbox('photo4.jpg')">
+          <img src="photo4.jpg" alt="सारंग आणि अपूर्वा ४" />
+        </div>
+        <div class="g-item" onclick="openLightbox('photo5.jpg')">
+          <img src="photo5.jpg" alt="सारंग आणि अपूर्वा ५" />
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================
+         JOIN THE CELEBRATION / SEND LOVE CARD
+         ================================================= -->
+    <div class="section-block reveal" id="send-love">
+      <div class="celebrate-header">
+        <p class="eyebrow">सोहळ्यात सहभागी व्हा</p>
+        <h2 class="celebrate-title">आमच्या आनंदात <span>सामील व्हा</span></h2>
+        <p class="celebrate-sub">लग्नापूर्वी काही मजेशीर प्रश्न आणि तुमच्या शुभेच्छा!</p>
+      </div>
+
+      <div class="love-card">
+        <div class="form-section">
+          <div class="form-sec-title">पाहुण्यांची माहिती</div>
+          <label class="field-label" for="guest-name">आपले शुभ नाव</label>
+          <input type="text" id="guest-name" class="love-input" placeholder="आपले नाव येथे लिहा" />
+
+          <label class="field-label" for="guest-phone">मोबाईल क्रमांक</label>
+          <input type="tel" id="guest-phone" class="love-input" placeholder="आपला मोबाईल क्रमांक टाका" />
+        </div>
+
+        <div class="form-section">
+          <div class="form-sec-title">अंदाज बांधा</div>
+          <p class="form-sec-hint">सर्वात आधी कोण भावुक होईल?</p>
+          <div class="pill-group" id="guess-group">
+            <div class="choice-pill" onclick="selectSingle(this, 'guess-group', 'सारंग')">
+              <span class="badge-letter">सा</span> सारंग
+            </div>
+            <div class="choice-pill" onclick="selectSingle(this, 'guess-group', 'अपूर्वा')">
+              <span class="badge-letter">अ</span> अपूर्वा
+            </div>
+            <div class="choice-pill" onclick="selectSingle(this, 'guess-group', 'दोघेही')">
+              <span class="badge-letter">दो</span> दोघेही
+            </div>
+          </div>
+          <p class="micro-caption">लग्नानंतर उत्तर समजेलच 😉</p>
+        </div>
+
+        <div class="form-section">
+          <div class="form-sec-title">तुमचा लग्न मूड</div>
+          <p class="form-sec-hint">मी खास कशासाठी येत आहे...</p>
+          <div class="pill-group" id="mood-group">
+            <div class="choice-pill" onclick="selectSingle(this, 'mood-group', 'चविष्ट जेवण 🍲')">चविष्ट जेवण 🍲</div>
+            <div class="choice-pill" onclick="selectSingle(this, 'mood-group', 'डान्स फ्लोअर 💃')">डान्स फ्लोअर 💃</div>
+            <div class="choice-pill" onclick="selectSingle(this, 'mood-group', 'प्रेम आणि आशीर्वाद ❤️')">प्रेम आणि आशीर्वाद ❤️</div>
+            <div class="choice-pill" onclick="selectSingle(this, 'mood-group', 'सर्व काही ✨')">सर्व काही ✨</div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-sec-title">शुभेच्छा संदेश</div>
+          <p class="form-sec-hint">तुमच्या शुभेच्छा किंवा एखादी गोड आठवण शेअर करा.</p>
+          <textarea id="guest-note" rows="3" class="love-textarea" placeholder="तुमचा प्रेमळ संदेश येथे लिहा..."></textarea>
+          <p class="micro-caption">🔥 हा संदेश आमच्या डिजिटल स्मृती संग्रहात जपला जाईल</p>
+        </div>
+
+        <div class="form-section" style="margin-bottom: 1.1rem;">
+          <div class="form-sec-title">सुखी संसारासाठी सल्ला</div>
+          <p class="form-sec-hint">नवदांपत्यासाठी मोलाचा सल्ला.</p>
+          <textarea id="guest-advice" rows="2" class="love-textarea" placeholder="तुमचा मोलाचा सल्ला येथे लिहा..."></textarea>
+        </div>
+
+        <button class="send-love-btn" onclick="submitSendLove()">
+          <span>♡ शुभेच्छा पाठवा</span>
+          <span>➤</span>
+        </button>
+
+        <div class="love-sent-banner" id="love-sent-banner">
+          ❤️ खूप खूप धन्यवाद! तुमच्या शुभेच्छा, अंदाज आणि संदेश सारंग व अपूर्वाच्या डिजिटल स्मृती संग्रहात नोंदवला गेला आहे.
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================
+         GRAND ROYAL ENDING SECTION + SA LOGO SPACE
+         ================================================= -->
+    <footer class="grand-footer reveal">
+      <div class="footer-sa-logo-slot">
+        <img src="sa-logo.png" alt="सारंग आणि अपूर्वा विवाह चिन्ह" style="display: flex;"
+             onerror="this.style.display='none'; document.getElementById('footer-sa-placeholder').style.display='flex';" />
+        <div id="footer-sa-placeholder" class="sa-placeholder-box" style="display: none;">
+          <span class="mono-letters">SA</span>
+          <span class="mono-hint">आपला SA लोगो</span>
+        </div>
+      </div>
+
+      <div class="footer-couple-script">
+        <span class="name-line">सारंग</span>
+        <span class="amp-line">आणि</span>
+        <span class="name-line">अपूर्वा</span>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <p class="footer-credit">
+        स्नेहपूर्वक निर्मिती <span class="heart">♥</span> <span class="author-name">सारंग टोपले</span>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Photo Lightbox -->
+  <div id="lightbox" onclick="this.style.display='none'">
+    <img id="lightbox-img" src="" alt="फोटो" />
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "917385410278";
+    let selectedGuess = "";
+    let selectedMood = "";
+
+    function selectSingle(el, groupId, value) {
+      document.querySelectorAll(`#${groupId} .choice-pill`).forEach(pill => {
+        pill.classList.remove('selected');
+      });
+      el.classList.add('selected');
+      if (groupId === 'guess-group') selectedGuess = value;
+      if (groupId === 'mood-group') selectedMood = value;
+    }
+
+    function submitSendLove() {
+      const name = document.getElementById('guest-name').value.trim() || "एक स्नेही";
+      const phone = document.getElementById('guest-phone').value.trim();
+      const note = document.getElementById('guest-note').value.trim();
+      const advice = document.getElementById('guest-advice').value.trim();
+
+      document.getElementById('love-sent-banner').style.display = 'block';
+
+      const lines = [
+        `*#SarVaMangalyaMangle — डिजिटल स्मृती संग्रह* ❤️`,
+        `*नाव:* ${name}`,
+        phone ? `*मोबाईल:* ${phone}` : null,
+        selectedGuess ? `*सर्वात आधी कोण भावुक होईल?* ${selectedGuess}` : null,
+        selectedMood ? `*खास कशासाठी येत आहात:* ${selectedMood}` : null,
+        note ? `*शुभेच्छा संदेश:* "${note}"` : null,
+        advice ? `*संसारासाठी सल्ला:* "${advice}"` : null
+      ].filter(Boolean).join('\n');
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines)}`, '_blank', 'noopener');
+    }
+
+    const music = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-btn');
+    let isPlaying = false;
+
+    function openInvite() {
+      const wrapper = document.getElementById('curtain-wrapper');
+      wrapper.classList.add('opened');
+      setTimeout(() => { wrapper.style.display = 'none'; }, 1200);
+
+      music.play().then(() => {
+        isPlaying = true;
+        musicBtn.textContent = '❚❚';
+      }).catch(() => {});
+    }
+
+    musicBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        music.pause();
+        musicBtn.textContent = '♪';
+      } else {
+        music.play();
+        musicBtn.textContent = '❚❚';
+      }
+      isPlaying = !isPlaying;
+    });
+
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').style.display = 'flex';
+    }
+
+    // Modern Circular Scratch Medallion (Marathi Foil)
+    (function initCircularScratch() {
+      const canvas = document.getElementById('scratch-canvas');
+      const ctx = canvas.getContext('2d');
+      const box = document.querySelector('.medallion-inner');
+      let isDrawing = false;
+      let isUnlocked = false;
+
+      function setupMedallionFoil() {
+        const size = box.offsetWidth || 208;
+        canvas.width = size;
+        canvas.height = size;
+        const cx = size / 2;
+        const cy = size / 2;
+
+        const grad = ctx.createRadialGradient(cx * 0.7, cy * 0.65, 10, cx, cy, size * 0.55);
+        grad.addColorStop(0, '#f8dc8c');
+        grad.addColorStop(0.55, '#d49b27');
+        grad.addColorStop(1, '#9e6a10');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+
+        ctx.strokeStyle = 'rgba(78, 8, 22, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, size * 0.43, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#4e0816';
+        ctx.font = '700 11px "Noto Serif Devanagari", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('✦ शाही मोहोर ✦', cx, cy - 24);
+
+        ctx.font = '400 26px "Rozha One", "Noto Serif Devanagari", serif';
+        ctx.fillText('येथे घासा', cx, cy + 7);
+
+        ctx.font = '600 10.5px "Noto Serif Devanagari", sans-serif';
+        ctx.fillText('तारीख पाहण्यासाठी', cx, cy + 29);
+      }
+
+      setupMedallionFoil();
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function scratch(e) {
+        if (!isDrawing || isUnlocked) return;
+        e.preventDefault();
+        const { x, y } = getPos(e);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(x, y, 22, 0, Math.PI * 2);
+        ctx.fill();
+        checkProgress();
+      }
+
+      function checkProgress() {
+        const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let transparent = 0;
+        const total = pixels.length / 4;
+        for (let i = 3; i < pixels.length; i += 32) {
+          if (pixels[i] < 128) transparent++;
+        }
+        if (transparent / (total / 8) > 0.32) {
+          isUnlocked = true;
+          canvas.classList.add('cleared');
+          document.getElementById('medallion-shimmer').classList.add('hidden');
+          document.getElementById('countdown-box').classList.add('unlocked');
+          triggerCelebrationBurst();
+        }
+      }
+
+      canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(e); });
+      window.addEventListener('mouseup', () => { isDrawing = false; });
+      canvas.addEventListener('mousemove', scratch);
+
+      canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); }, { passive: false });
+      window.addEventListener('touchend', () => { isDrawing = false; });
+      canvas.addEventListener('touchmove', scratch, { passive: false });
+    })();
+
+    // Countdown to Jan 2, 2027 18:00 IST
+    const targetDate = new Date('2027-01-02T18:00:00+05:30').getTime();
+    setInterval(() => {
+      const diff = Math.max(0, targetDate - Date.now());
+      document.getElementById('days').textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+      document.getElementById('hours').textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }, 1000);
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Floating Gold & Ruby Petals + Burst Effect
+    const petalsCanvas = document.getElementById('petals-canvas');
+    const pCtx = petalsCanvas.getContext('2d');
+    function resizePetals() {
+      petalsCanvas.width = petalsCanvas.offsetWidth;
+      petalsCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizePetals);
+    resizePetals();
+
+    const particles = Array.from({ length: 26 }, (_, i) => ({
+      x: Math.random() * petalsCanvas.width,
+      y: Math.random() * petalsCanvas.height,
+      r: Math.random() * 3.2 + 1.5,
+      dy: Math.random() * 0.6 + 0.25,
+      dx: Math.random() * 0.45 - 0.22,
+      color: i % 2 === 0 ? 'rgba(212, 155, 39, 0.42)' : 'rgba(138, 21, 43, 0.28)'
+    }));
+
+    let burstParticles = [];
+    function triggerCelebrationBurst() {
+      const cx = petalsCanvas.width / 2;
+      const cy = petalsCanvas.height * 0.42;
+      const colors = ['#f5cf6b', '#d49b27', '#8a152b', '#e84362'];
+      for (let i = 0; i < 45; i++) {
+        const angle = (Math.PI * 2 * i) / 45;
+        const speed = 2.5 + Math.random() * 4.5;
+        burstParticles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          r: 3 + Math.random() * 2.5,
+          alpha: 1,
+          color: colors[i % colors.length]
+        });
+      }
+    }
+
+    function animateParticles() {
+      pCtx.clearRect(0, 0, petalsCanvas.width, petalsCanvas.height);
+
+      particles.forEach(p => {
+        pCtx.fillStyle = p.color;
+        pCtx.beginPath();
+        pCtx.ellipse(p.x, p.y, p.r, p.r * 0.65, 0.4, 0, Math.PI * 2);
+        pCtx.fill();
+        p.y += p.dy;
+        p.x += p.dx;
+        if (p.y > petalsCanvas.height) { p.y = -5; p.x = Math.random() * petalsCanvas.width; }
+      });
+
+      burstParticles = burstParticles.filter(b => b.alpha > 0.02);
+      burstParticles.forEach(b => {
+        pCtx.save();
+        pCtx.globalAlpha = b.alpha;
+        pCtx.fillStyle = b.color;
+        pCtx.beginPath();
+        pCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        pCtx.fill();
+        pCtx.restore();
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vy += 0.12;
+        b.alpha -= 0.018;
+      });
+
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  </script>
+</body>
+</html>
